@@ -1,0 +1,377 @@
+{
+  "info": {
+    "name": "Student SkillSwap",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test@student.edu\",\n  \"password\": \"secret123\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json();",
+              "if (d.token) pm.collectionVariables.set('token', d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"priya@student.edu\",\n  \"password\": \"student123\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json();",
+              "if (d.token) pm.collectionVariables.set('token', d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Faculty login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/faculty-login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"faculty@skillswap.edu\",\n  \"password\": \"faculty123\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json();",
+              "if (d.token) pm.collectionVariables.set('token', d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "My profile",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/users/profile",
+        "header": []
+      }
+    },
+    {
+      "name": "Update profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/users/profile",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"department\": \"CSE\",\n  \"semester\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "All students",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/users",
+        "header": []
+      }
+    },
+    {
+      "name": "Subjects",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/subjects",
+        "header": []
+      }
+    },
+    {
+      "name": "Enable teacher mode",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/teachers/enable",
+        "header": []
+      }
+    },
+    {
+      "name": "My teacher profile",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/teachers/me",
+        "header": []
+      }
+    },
+    {
+      "name": "Save subjects",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/teachers/subjects",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subjects\": [\n    \"Data Structures\"\n  ],\n  \"availability\": \"Evenings\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Find teachers",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/teachers?search=data",
+        "header": []
+      }
+    },
+    {
+      "name": "Teacher details",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/teachers/ID",
+        "header": []
+      }
+    },
+    {
+      "name": "Set hourly rate",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/teachers/ID/rate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hourlyRate\": 250\n}"
+        }
+      }
+    },
+    {
+      "name": "Request session",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/requests",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"teacherId\": \"ID\",\n  \"subjectId\": \"ID\",\n  \"preferredDate\": \"2030-01-10T16:00:00Z\",\n  \"message\": \"Please help\"\n}"
+        }
+      }
+    },
+    {
+      "name": "My requests",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests",
+        "header": []
+      }
+    },
+    {
+      "name": "Incoming requests",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests?as=teacher",
+        "header": []
+      }
+    },
+    {
+      "name": "Accept request",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/requests/ID/accept",
+        "header": []
+      }
+    },
+    {
+      "name": "Reject request",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/requests/ID/reject",
+        "header": []
+      }
+    },
+    {
+      "name": "Sessions",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/sessions?as=teacher",
+        "header": []
+      }
+    },
+    {
+      "name": "Start session",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/sessions/start",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sessionId\": \"ID\"\n}"
+        }
+      }
+    },
+    {
+      "name": "End session",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/sessions/ID/end",
+        "header": []
+      }
+    },
+    {
+      "name": "Upload photo",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/proofs/upload",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Photos",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/proofs",
+        "header": []
+      }
+    },
+    {
+      "name": "Approve photo",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/proofs/ID/approve",
+        "header": []
+      }
+    },
+    {
+      "name": "Reject photo",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/proofs/ID/reject",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Blurred\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Payments",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/payments",
+        "header": []
+      }
+    },
+    {
+      "name": "Mark paid",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/payments/ID/mark-paid",
+        "header": []
+      }
+    }
+  ]
+}
