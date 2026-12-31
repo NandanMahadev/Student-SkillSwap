@@ -62,6 +62,19 @@ Optional demo data: `cd backend && npm run seed`
 | Peer teacher (after seed) | priya@student.edu | student123 |
 | Learner (after seed) | rahul@student.edu | student123 |
 
+## 4. Run with Docker
+
+### Prerequisites
+- Docker Desktop installed and running.
+- Docker Compose (included with Docker Desktop).
+
+### Start the application
+
+Run this command from the project root:
+
+```bash
+docker compose up -d --build
+
 ## Demo script
 
 1. Register a student, click **Become a peer teacher**, add subjects and save.
