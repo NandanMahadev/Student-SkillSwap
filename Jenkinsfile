@@ -1,8 +1,6 @@
 
 pipeline {
-    agent {
-        label 'windows-docker'
-    }
+    agent any
 
     options {
         timestamps()
